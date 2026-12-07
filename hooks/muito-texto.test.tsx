@@ -3,7 +3,7 @@ import type { On } from 'claude-code'
 
 import { PADRAO, abaixoDoGatilho, comando, pintura, separar } from './regras'
 
-const REGRAS = '---\nname: x\ndescription: y\n---\n\n# Muito texto, nem vou ler:\n\nRegras de teste.'
+const REGRAS = '---\nname: x\ndescription: y\n---\n\n# Nem li e nem lerei:\n\nRegras de teste.'
 
 const LONGO = [
   'Primeiro parágrafo com o diagnóstico do problema e o que foi feito para resolver.',
@@ -13,7 +13,7 @@ const LONGO = [
 ].join('\n\n')
 
 const BLOCO = [
-  '> ✅ **Muito texto, nem vou ler:**',
+  '> ✅ **Nem li e nem lerei:**',
   '> - Deploy concluído sem erros',
   '> - 3 arquivos corrigidos de 12 revisados',
   '> - Nada pendente agora',
@@ -94,16 +94,23 @@ test('separa o bloco do corpo da resposta', async () => {
   expect(b?.acao.length).toBe(0)
   expect(b?.corpo).toBe(LONGO)
 
-  const comAcao = separar('Texto.\n\n> 👉 **Muito texto, nem vou ler:**\n> **Escolha A ou B.**\n> - A é mais rápida')
+  const comAcao = separar('Texto.\n\n> 👉 **Nem li e nem lerei:**\n> **Escolha A ou B.**\n> - A é mais rápida')
   expect(comAcao?.acao).toEqual(['Escolha A ou B.'])
   expect(comAcao?.bullets).toEqual(['A é mais rápida'])
+})
+
+test('ainda lê o bloco com o nome antigo (até a versão 1.1.0)', async () => {
+  const antigo = separar('Texto.\n\n> 💡 **Muito texto, nem vou ler:**\n> - Resumo de uma conversa antiga')
+  expect(antigo?.emoji).toBe('💡')
+  expect(antigo?.bullets).toEqual(['Resumo de uma conversa antiga'])
+  expect(antigo?.corpo).toBe('Texto.')
 })
 
 test('lê o bloco com linha vazia entre cada parte', async () => {
   const espacado = [
     'Texto.',
     '',
-    '> 👉 **Muito texto, nem vou ler:**',
+    '> 👉 **Nem li e nem lerei:**',
     '>',
     '> **Escolha A ou B.**',
     '>',
@@ -139,7 +146,7 @@ test('o bloco vira cartão com cabeçalho, bullets e rodapé, em toda superfíci
 
   for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
     const ui = await $.ui.mount({ ...MENSAGEM(`${LONGO}\n\n${BLOCO}`), surface })
-    expect((await ui.find({ type: 'Text', text: /Muito texto, nem vou ler:/ }))?.text).toBe('✅ Muito texto, nem vou ler:')
+    expect((await ui.find({ type: 'Text', text: /Nem li e nem lerei:/ }))?.text).toBe('✅ Nem li e nem lerei:')
     expect((await ui.find({ type: 'Text', text: /Deploy concluído/ }))?.text).toBe('• Deploy concluído sem erros')
     expect((await ui.find({ type: 'Text', text: /desenvolvido por/ }))?.text).toBe(
       'desenvolvido por pedro@trafegocompedro.com.br',
@@ -157,7 +164,7 @@ test('resposta curta não mostra bloco, mesmo que venha um', async ($, on) => {
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
 
   const ui = await $.ui.mount({ ...MENSAGEM(`Resposta curta.\n\n${BLOCO}`), surface: 'desktop' })
-  expect(await ui.find({ type: 'Text', text: /Muito texto, nem vou ler:/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /Nem li e nem lerei:/ })).toBeUndefined()
   expect((await ui.find({ type: 'Text', text: /Resposta curta/ }))?.text).toBe('Resposta curta.')
   await ui.unmount()
 })

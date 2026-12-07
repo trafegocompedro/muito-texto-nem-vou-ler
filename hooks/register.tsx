@@ -58,7 +58,7 @@ export const register: Register = on => {
 
     await $.command.register({
       name: 'tldr',
-      description: 'Muito texto, nem vou ler: liga, desliga e ajusta o bloco de resumo',
+      description: 'Nem li e nem lerei: liga, desliga e ajusta o bloco de resumo',
       argumentHint: 'on | off | status | cor azul | emoji 🧠 | limite 300 | bullets 3 | caverna on | reset',
     })
 
@@ -98,7 +98,7 @@ export const register: Register = on => {
   on('ui.render', { component: 'AssistantMessage' }, async ($, e, next) => {
     const texto = e.props.text
     // Sem o cabeçalho, nada a fazer: custo zero nas respostas curtas.
-    if (e.props.isSummary || !texto.includes('Muito texto, nem vou ler')) return next(e)
+    if (e.props.isSummary || !/Nem li e nem lerei|Muito texto, nem vou ler/i.test(texto)) return next(e)
 
     const bloco = separar(texto)
     if (!bloco) return next(e)

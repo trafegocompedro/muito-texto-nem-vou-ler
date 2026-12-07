@@ -26,7 +26,7 @@
 
 Minha leitura: se é só o site da agência, feito em código, vá de Vercel Pro. Se o site for WordPress ou você quiser juntar suas automações num servidor só, vá de VPS. Nesse caso, ligue o backup automático e reserve um horário fixo por semana para as atualizações.
 
-> 👉 **Muito texto, nem vou ler:**
+> 👉 **Nem li e nem lerei:**
 >
 > **Para seguir, diga em que o site será feito e quem cuida do servidor.**
 >

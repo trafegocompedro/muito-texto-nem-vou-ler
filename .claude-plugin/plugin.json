@@ -1,7 +1,7 @@
 {
   "name": "muito-texto-nem-vou-ler",
-  "version": "1.1.0",
-  "description": "Muito texto, nem vou ler: fecha toda resposta longa do Claude com um resumo curto, no padrão TL;DR das melhores newsletters.",
+  "version": "1.2.0",
+  "description": "Nem li e nem lerei: fecha toda resposta longa do Claude com um resumo curto, no padrão TL;DR das melhores newsletters.",
   "author": { "name": "Pedro Simões" },
   "license": "MIT",
   "keywords": ["tldr", "resumo", "produtividade", "portugues"],

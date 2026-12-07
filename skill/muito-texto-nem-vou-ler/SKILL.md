@@ -1,9 +1,9 @@
 ---
 name: muito-texto-nem-vou-ler
-description: Fecha toda resposta longa (mais de 3 parágrafos ou 560 caracteres ou mais) com o resumo "Muito texto, nem vou ler:" e atende os comandos /tldr. Use em toda resposta longa e quando a pessoa digitar /tldr.
+description: Fecha toda resposta longa (mais de 3 parágrafos ou 560 caracteres ou mais) com o resumo "Nem li e nem lerei:" e atende os comandos /tldr. Use em toda resposta longa e quando a pessoa digitar /tldr.
 ---
 
-# Muito texto, nem vou ler:
+# Nem li e nem lerei:
 
 ## Quando
 Feche a resposta com o bloco só se ela tiver mais de 3 parágrafos ou 560 caracteres ou mais. Abaixo disso, nada. Só na resposta final para a pessoa, nunca para outro agente.
@@ -11,7 +11,7 @@ Feche a resposta com o bloco só se ela tiver mais de 3 parágrafos ou 560 carac
 ## Formato
 Uma linha vazia (`>`) entre cada parte. Nada colado.
 ```
-> 💡 **Muito texto, nem vou ler:**
+> 💡 **Nem li e nem lerei:**
 >
 > **Linha de ação, só se houver.**
 >

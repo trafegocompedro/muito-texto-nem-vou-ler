@@ -64,7 +64,7 @@ if __name__ == "__main__":
 5. **Testes.** `pytest` roda cada função. Erro aparece no teste, não em produção.
 6. **Jupyter: cuidado.** Célula rodada fora de ordem esconde erro. Variável fica na memória, some ao reiniciar. Antes de entregar: reiniciar kernel e rodar todas as células.
 
-> 💡 **Muito texto, nem vou ler:**
+> 💡 **Nem li e nem lerei:**
 >
 > **Troque ordem: `total = 10` antes de `print(total)`.**
 >

@@ -1,13 +1,13 @@
 {
   "name": "muito-texto-nem-vou-ler",
   "owner": { "name": "Pedro Simões", "url": "https://github.com/trafegocompedro" },
-  "metadata": { "description": "Muito texto, nem vou ler: resumo curto no fim de toda resposta longa do Claude." },
+  "metadata": { "description": "Nem li e nem lerei: resumo curto no fim de toda resposta longa do Claude." },
   "plugins": [
     {
       "name": "muito-texto-nem-vou-ler",
       "source": "./",
-      "description": "Fecha toda resposta longa com o bloco \"Muito texto, nem vou ler:\", em português, com /tldr para ajustar.",
-      "version": "1.1.0",
+      "description": "Fecha toda resposta longa com o bloco \"Nem li e nem lerei:\", em português, com /tldr para ajustar.",
+      "version": "1.2.0",
       "category": "mod"
     }
   ]

@@ -20,7 +20,7 @@ A maior mudança para quem visita a loja é a velocidade. O tempo de carregament
 
 Não há tarefa pendente nem decisão a tomar. O time não precisa fazer nada agora.
 
-> ✅ **Muito texto, nem vou ler:**
+> ✅ **Nem li e nem lerei:**
 >
 > - Site no ar desde 14h10, estável há 2 horas, sem erros
 >

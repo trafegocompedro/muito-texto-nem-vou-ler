@@ -1,4 +1,4 @@
-# Muito texto, nem vou ler:
+# Nem li e nem lerei:
 
 Quando o Claude escreve uma resposta longa, este complemento põe um resumo curto no final. Você lê três linhas e já sabe o que importa.
 
@@ -8,7 +8,7 @@ Quando o Claude escreve uma resposta longa, este complemento põe um resumo curt
 
 Se a resposta tem **mais de 3 parágrafos** ou **560 letras ou mais** (o tamanho de dois tweets), ela termina assim:
 
-> 👉 **Muito texto, nem vou ler:**
+> 👉 **Nem li e nem lerei:**
 >
 > **Para seguir, escolha entre a opção A (mais rápida) ou B (mais barata).**
 >
@@ -42,7 +42,7 @@ Se a resposta tem **mais de 3 parágrafos** ou **560 letras ou mais** (o tamanho
 
 **Depois.** Os mesmos cinco parágrafos e, no final:
 
-> ✅ **Muito texto, nem vou ler:**
+> ✅ **Nem li e nem lerei:**
 >
 > - Site no ar desde 14h10, estável há 2 horas, sem erros
 >
@@ -120,7 +120,7 @@ Os nomes dos menus podem mudar um pouco com o tempo. Se não achar, procure "Ski
 
 ### C. Sem instalar nada (Preferências)
 
-1. Abra o arquivo [skill/muito-texto-nem-vou-ler/SKILL.md](skill/muito-texto-nem-vou-ler/SKILL.md) e copie o texto a partir da linha `# Muito texto, nem vou ler:`.
+1. Abra o arquivo [skill/muito-texto-nem-vou-ler/SKILL.md](skill/muito-texto-nem-vou-ler/SKILL.md) e copie o texto a partir da linha `# Nem li e nem lerei:`.
 
 2. No claude.ai, clique no seu nome, em **Configurações** e em **Perfil**.
 
@@ -216,7 +216,7 @@ O rodapé faz parte do projeto. Se você fizer uma versão sua (a licença MIT d
 Sim. A cor escolhida pelo nome fica clarinha, por cima do fundo do app, e o texto segue o tema. Com cor por código, o texto fica preto ou branco, o que aparecer mais.
 
 **Funciona em inglês?**
-O título é sempre "Muito texto, nem vou ler:". O resto segue o idioma da resposta.
+O título é sempre "Nem li e nem lerei:". O resto segue o idioma da resposta.
 
 **Funciona no celular?**
 No claude.ai pelo celular, use a skill (caminho B) ou as preferências (caminho C).
@@ -252,7 +252,7 @@ Sim. Só não instale outro mod que também use o comando `/tldr`.
 
 ## English
 
-**Muito texto, nem vou ler:** ("too long, won't read") adds a short summary at the end of every long Claude answer: more than 3 paragraphs, or 560 characters or more. Short answers stay as they are.
+**Nem li e nem lerei:** ("didn't read it, won't read it") adds a short summary at the end of every long Claude answer: more than 3 paragraphs, or 560 characters or more. Short answers stay as they are.
 
 The summary has an emoji title (💡 info, ✅ all good, 👉 you need to decide, ⚠️ careful, 🛑 something is blocked), a bold line when you must decide or act, up to 3 short lines, and a small footer. It never adds facts that are not in the answer.
 

@@ -3,7 +3,7 @@
 
 import type { Config } from '../types'
 
-export const CABECALHO = 'Muito texto, nem vou ler:'
+export const CABECALHO = 'Nem li e nem lerei:'
 export const RODAPE = 'desenvolvido por pedro@trafegocompedro.com.br'
 
 // Espelho de config/padrao.json, usado se o arquivo não puder ser lido.
@@ -157,9 +157,10 @@ export type Bloco = {
   bullets: string[]
 }
 
-const MARCA = /^\s*>\s*(.*?)\**\s*Muito texto, nem vou ler:?\s*\**\s*$/i
+// Aceita o nome novo e o antigo (até a versão 1.1.0), para blocos de conversas antigas.
+const MARCA = /^\s*>\s*(.*?)\**\s*(?:Nem li e nem lerei|Muito texto, nem vou ler):?\s*\**\s*$/i
 
-/** Acha o último bloco "Muito texto, nem vou ler:" da resposta e o separa do corpo. */
+/** Acha o último bloco "Nem li e nem lerei:" da resposta e o separa do corpo. */
 export function separar(texto: string): Bloco | null {
   const linhas = texto.split('\n')
   let inicio = -1
@@ -312,6 +313,6 @@ export function secao(regras: string, c: Config): string {
 }
 
 export function nota(c: Config, regras?: string): string {
-  const linha = `[Mod "Muito texto, nem vou ler:"] Configuração nova, vale da próxima resposta em diante: ${paraModelo(c)}.`
+  const linha = `[Mod "Nem li e nem lerei:"] Configuração nova, vale da próxima resposta em diante: ${paraModelo(c)}.`
   return regras ? `${linha}\n\n${regras}` : linha
 }
