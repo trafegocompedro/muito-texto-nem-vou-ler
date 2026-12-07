@@ -7,7 +7,7 @@
       "name": "muito-texto-nem-vou-ler",
       "source": "./",
       "description": "Fecha toda resposta longa com o bloco \"Muito texto, nem vou ler:\", em português, com /tldr para ajustar.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "mod"
     }
   ]

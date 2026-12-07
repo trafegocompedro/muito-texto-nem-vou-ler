@@ -8,40 +8,26 @@
 
 ## Resposta
 
-**Erro:** `NameError`. Mensagem exata:
+**Nome exato: `NameError`.**
+
+Python mostra:
 
 ```
+Traceback (most recent call last):
+  File "script.py", line 1, in <module>
+    print(total)
 NameError: name 'total' is not defined
 ```
 
-Traceback aponta linha 1.
+Nome do arquivo varia.
 
 **Por que quebra**
 
-- Python roda script de cima para baixo.
-- Linha 1 pede valor de `total`.
-- Python busca nome em 4 lugares, nesta ordem: local, função externa, global, `builtins` (regra LEGB).
-- `total` não está em nenhum. Atribuição `total = 10` só roda na linha 2.
-- Python compila arquivo inteiro antes. Variável só nasce quando atribuição executa.
-- Linha 1 falha. Script para. Linha 2 nunca roda.
-
-**Caso parecido dentro de função**
-
-```python
-total = 5
-
-def calcular():
-    print(total)
-    total = 10
-```
-
-Erro vira `UnboundLocalError`, subclasse de `NameError`. Mensagem no Python 3.11+:
-
-```
-UnboundLocalError: cannot access local variable 'total' where it is not associated with a value
-```
-
-Motivo: atribuição dentro da função torna `total` local na função inteira, inclusive antes da linha `total = 10`. Python ignora `total = 5` global.
+- Python executa arquivo de cima para baixo, uma linha por vez.
+- Linha 1 pede `total`. Python procura nome na memória. Nome ainda não existe.
+- Linha 2 criaria `total`. Nunca roda: script morre na linha 1.
+- Variável só existe depois que atribuição (`=`) roda. Python não procura definição mais abaixo no arquivo.
+- Dentro de função, mesma ordem errada dá `UnboundLocalError`, filho de `NameError`. Python 3.11+ mostra `cannot access local variable 'total' where it is not associated with a value`. Versões antigas mostram `local variable 'total' referenced before assignment`.
 
 **Código corrigido**
 
@@ -52,20 +38,40 @@ print(total)
 
 Saída: `10`.
 
-**Como evitar em projeto grande**
+**Como evitar em projeto maior**
 
-1. Defina antes de usar. Constantes e configuração ficam no topo do módulo.
-2. Ponha lógica em funções. Chame `main()` dentro de `if __name__ == "__main__":` no fim do arquivo.
-3. Passe valores por parâmetro e `return`. Evite variável global.
-4. Inicialize antes de `if`, `for` e `try`. Exemplo: `total = 0` antes do laço. Caminho que pula atribuição gera mesmo erro.
-5. Rode linter. `ruff check .` acusa `F821` (undefined name). `pylint` acusa `E0601` (used-before-assignment).
-6. Use editor com checagem. VS Code com Pylance sublinha `"total" is unbound` antes de rodar.
-7. Rode `pyright` ou `mypy` no CI. Teste caminhos raros com `pytest`.
+1. **Valor inicial primeiro.** Variável nasce no topo do bloco que usa: `total = 0`.
+2. **Funções no lugar de variável solta.** Dado entra por parâmetro, sai por `return`.
+
+```python
+def calcular_total(valores):
+    total = 0
+    for valor in valores:
+        total += valor
+    return total
+
+
+def main():
+    print(calcular_total([4, 6]))
+
+
+if __name__ == "__main__":
+    main()
+```
+
+3. **Um ponto de entrada.** `main()` chamado no fim do arquivo. Ordem de execução fica clara.
+4. **Linter antes de rodar.** `ruff check .` acusa nome indefinido (regra `F821`). VS Code com Pylance sublinha `total` antes de executar.
+5. **Testes.** `pytest` roda cada função. Erro aparece no teste, não em produção.
+6. **Jupyter: cuidado.** Célula rodada fora de ordem esconde erro. Variável fica na memória, some ao reiniciar. Antes de entregar: reiniciar kernel e rodar todas as células.
 
 > 💡 **Muito texto, nem vou ler:**
-> **Mova `total = 10` para antes de `print(total)`.**
-> - Dispara `NameError: name 'total' is not defined`.
-> - Falha porque linha 1 lê `total` antes de existir.
-> - Previna com variável no topo, `main()` e `ruff` (F821).
+>
+> **Troque ordem: `total = 10` antes de `print(total)`.**
+>
+> - Erro: `NameError: name 'total' is not defined`.
+>
+> - Causa: `print` roda antes de `total` existir.
+>
+> - Prevenção: funções, `ruff check` e `pytest`.
 >
 > <sub>desenvolvido por pedro@trafegocompedro.com.br</sub>

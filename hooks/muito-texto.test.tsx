@@ -99,6 +99,26 @@ test('separa o bloco do corpo da resposta', async () => {
   expect(comAcao?.bullets).toEqual(['A é mais rápida'])
 })
 
+test('lê o bloco com linha vazia entre cada parte', async () => {
+  const espacado = [
+    'Texto.',
+    '',
+    '> 👉 **Muito texto, nem vou ler:**',
+    '>',
+    '> **Escolha A ou B.**',
+    '>',
+    '> - A é mais rápida',
+    '>',
+    '> - B é mais barata',
+    '>',
+    '> <sub>desenvolvido por pedro@trafegocompedro.com.br</sub>',
+  ].join('\n')
+  const b = separar(espacado)
+  expect(b?.acao).toEqual(['Escolha A ou B.'])
+  expect(b?.bullets).toEqual(['A é mais rápida', 'B é mais barata'])
+  expect(b?.corpo).toBe('Texto.')
+})
+
 test('cor: nome vira tinta translúcida; hex claro ganha texto escuro', async () => {
   expect(pintura('azul', 'desktop').fundo).toBe('#3b82f624')
   expect(pintura('azul', 'desktop').texto).toBeUndefined()

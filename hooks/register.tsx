@@ -94,7 +94,7 @@ export const register: Register = on => {
     return { text: r.texto, isTextDisplayOnly: true as const, context: [nota(r.config, levaRegras)] }
   })
 
-  // Desenha o bloco como cartão colorido no app e no terminal.
+  // Desenha o bloco como cartão colorido no app e no terminal, com espaço entre cada parte (nada colado).
   on('ui.render', { component: 'AssistantMessage' }, async ($, e, next) => {
     const texto = e.props.text
     // Sem o cabeçalho, nada a fazer: custo zero nas respostas curtas.
@@ -119,7 +119,8 @@ export const register: Register = on => {
         {corpo}
         <Box
           flexDirection="column"
-          marginTop={corpo ? 1 : 0}
+          gap="md"
+          marginTop={corpo ? 'md' : 0}
           paddingX={2}
           paddingY={1}
           borderStyle="round"

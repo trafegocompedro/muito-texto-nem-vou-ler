@@ -8,19 +8,24 @@
 
 ## Resposta
 
-**Visão geral.** O deploy de hoje do site da loja terminou sem problemas. O site entrou no ar às 14h10 e funciona normalmente desde então. Este relatório registra os números do processo para o time.
+**Relatório do deploy do site da loja: 06/12**
 
-**Build e testes.** O build passou sem falhas. Os 42 testes automatizados passaram e o processo terminou com 0 erros. A versão publicada é a mesma que passou por todas as verificações.
+A nova versão do site da loja foi publicada hoje e está no ar desde as 14h10. O deploy terminou sem nenhum erro e não deixou nada pendente.
 
-**Publicação e monitoramento.** A publicação foi às 14h10. O monitoramento acompanha o site há 2 horas e segue estável o tempo todo. O time não precisa fazer nada por enquanto.
+Antes da publicação, o build passou e os 42 testes automáticos deram verde. Nenhum teste falhou e o processo inteiro registrou 0 erros.
 
-**Desempenho.** O tempo de carregamento caiu de 3,1 s para 1,8 s. São 1,3 s a menos, uma queda de cerca de 42%. Com o site mais rápido, o cliente da loja espera menos para ver produtos e fechar a compra.
+Depois da publicação, o monitoramento seguiu estável. Já são 2 horas com o site funcionando normalmente.
 
-**Próximos passos.** Não há nada pendente nem decisão a tomar. O monitoramento continua na rotina normal. Obrigado a todos que participaram do deploy.
+A maior mudança para quem visita a loja é a velocidade. O tempo de carregamento caiu de 3,1 s para 1,8 s, ou seja, as páginas abrem cerca de 42% mais rápido.
+
+Não há tarefa pendente nem decisão a tomar. O time não precisa fazer nada agora.
 
 > ✅ **Muito texto, nem vou ler:**
-> - Site no ar desde 14h10, estável há 2 horas
-> - Build aprovado: 42 testes verdes, 0 erros
+>
+> - Site no ar desde 14h10, estável há 2 horas, sem erros
+>
+> - Build aprovado, 42 testes verdes
+>
 > - Carregamento caiu de 3,1 s para 1,8 s
 >
 > <sub>desenvolvido por pedro@trafegocompedro.com.br</sub>

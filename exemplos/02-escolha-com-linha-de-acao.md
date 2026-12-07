@@ -8,29 +8,32 @@
 
 ## Resposta
 
-As duas servem para um site de agência. A diferença real está em quem faz o trabalho. Na Vercel você paga mais e não cuida de servidor. Na VPS você paga menos e passa a ser o responsável pelo servidor.
+**Preço não decide sozinho. A pergunta principal é quem vai cuidar do servidor e em que o site vai ser feito.**
 
-**Custo.** O plano Pro da Vercel custa US$ 20 por mês, cobrados em dólar no cartão. Com câmbio e IOF, isso dá entre R$ 100 e R$ 120 por mês, e o valor muda com o dólar. Esse preço cobre uma pessoa que publica. Cada pessoa a mais da equipe com acesso de edição custa outros US$ 20. O plano gratuito (Hobby) não serve, porque proíbe uso comercial. A VPS da Hostinger custa R$ 35 por mês, em real e sem variação de câmbio. Confira se esse preço exige contrato longo pago adiantado e quanto custa na renovação, porque a Hostinger costuma anunciar o valor promocional.
+**Quanto cada um custa de verdade.** A Vercel cobra em dólar. Com o dólar perto de R$ 5,50 e o IOF do cartão internacional, os US$ 20 viram uns R$ 115 por mês. A VPS custa R$ 35, então a diferença fica perto de R$ 80 por mês, uns R$ 1.000 por ano. Confira dois pontos antes de comparar. Na Vercel, o Pro custa US$ 20 para cada pessoa que publica no projeto, e você paga a mais se o tráfego passar do que o plano inclui. Na Hostinger, o preço de entrada costuma pedir pagamento adiantado de vários meses e sobe na renovação.
 
-**Manutenção e segurança.** Na Vercel não há servidor para cuidar. Certificado SSL, atualizações, proteção contra ataques comuns e capacidade extra ficam por conta deles. Na VPS tudo isso fica com você: atualizar o sistema operacional, configurar o firewall, renovar o SSL, montar backup automático, vigiar o disco e agir se o site cair às 2 da manhã. Conte de 2 a 4 horas por mês quando tudo vai bem, e mais quando algo quebra. Se a sua hora vale R$ 100 ou mais, a economia de R$ 65 a R$ 85 por mês acaba na primeira hora de manutenção.
+**Vercel: você só cuida do site.** Você envia o código para o GitHub e o site entra no ar sozinho, com HTTPS automático. Cada mudança ganha um link de prévia para você aprovar antes de publicar. O site fica em servidores espalhados pelo mundo, incluindo São Paulo. Se um anúncio trouxer muito acesso de uma vez, ele aguenta sem você mexer em nada. Não existe sistema para atualizar nem servidor para proteger. Os limites: a Vercel não roda WordPress, não mantém programas ligados o tempo todo (robôs, n8n, tarefas longas) e não vem com banco de dados. Se precisar de banco, ele fica em outro serviço, como o Supabase. O plano gratuito proíbe uso comercial, então o site de uma agência precisa do Pro.
 
-**Velocidade e picos de acesso.** A Vercel entrega o site por uma rede global que tem servidores no Brasil, e aguenta picos de acesso sem você fazer nada. Isso pesa para uma agência que roda tráfego pago: se uma campanha estourar, a página não cai. A VPS de entrada costuma ter 1 vCPU e poucos GB de memória. Isso basta para um site institucional, mas um pico forte pode deixar o site lento. A Hostinger tem datacenter no Brasil, então no dia a dia o site abre rápido para quem acessa daqui.
+**VPS na Hostinger: mais liberdade, mais trabalho.** A VPS é um servidor inteiro, só seu. Nele você pode rodar WordPress, vários sites, banco de dados, n8n e robôs, tudo pelo mesmo preço, com opção de servidor no Brasil. Em troca, tudo fica por sua conta: atualizar o sistema, configurar o firewall, renovar o certificado de segurança, fazer backup e acompanhar se o site está no ar. Se o site for invadido ou cair de madrugada, quem resolve é você. Um plano de 1 processador dá conta de um site de apresentação, mas pode ficar lento num pico forte de acessos vindo de campanha.
 
-**Tecnologia e flexibilidade.** A Vercel foi feita para Next.js, React e sites estáticos. Você sobe o código no GitHub e ela publica sozinha. Cada alteração ganha um link de prévia, e voltar para a versão anterior leva um clique. A Vercel não hospeda WordPress. A VPS roda qualquer coisa na mesma máquina: WordPress, banco de dados, automações como o n8n, robôs e tarefas agendadas. Em troca, você mesmo monta o fluxo de publicação e o backup.
-
-**Risco de conta inesperada.** Na VPS o preço é fixo. Na Vercel, quem passa da franquia de uso paga a mais. Um site de agência raramente chega perto desse limite, e dá para definir um teto de gasto no painel.
+**A conta do seu tempo.** Se a manutenção da VPS tomar 1 ou 2 horas suas por mês, a economia de R$ 80 provavelmente sai mais cara em horas. A VPS compensa quando o servidor vai servir para mais coisas além do site, porque aí o custo se divide entre todas elas. Se você já tem uma VPS ligada para outras coisas, dá para pôr o site nela sem custo novo. O lado ruim é que, se esse servidor tiver um problema, tudo o que está nele para junto.
 
 **O que você precisa decidir:**
-1. Em que tecnologia o site novo é feito. Next.js ou site estático aponta para a Vercel. WordPress aponta para a VPS ou para uma hospedagem de WordPress gerenciada.
-2. Quantas horas por mês você aceita dar à manutenção do servidor, e quanto vale cada uma dessas horas.
-3. Se quer rodar outros serviços no mesmo lugar, como automações, robôs ou banco de dados. Se quiser, a VPS fica mais vantajosa.
 
-A minha recomendação depende da primeira pergunta. Se o site é Next.js ou estático e o servidor vai hospedar só ele, fique com a Vercel. A diferença de R$ 65 a R$ 85 por mês compra tranquilidade e segura os picos das campanhas. Se o site é WordPress ou você precisa de outros serviços junto, vá de VPS e reserve um horário fixo no mês para a manutenção.
+1. **Em que o site vai ser feito?** WordPress pede VPS. Site em Next.js, Astro ou HTML encaixa melhor na Vercel.
+2. **Quem cuida do servidor?** Se ninguém vai ter um horário fixo por mês para atualização e backup, fique com a Vercel.
+3. **O servidor vai rodar outras coisas?** Se vai rodar automações, robôs ou outros sites, a VPS se paga. Se é só o site, não vale o trabalho.
+
+Minha leitura: se é só o site da agência, feito em código, vá de Vercel Pro. Se o site for WordPress ou você quiser juntar suas automações num servidor só, vá de VPS. Nesse caso, ligue o backup automático e reserve um horário fixo por semana para as atualizações.
 
 > 👉 **Muito texto, nem vou ler:**
-> **Para seguir, defina a tecnologia do site e o tempo para manutenção.**
-> - Vercel: R$ 100 a 120/mês, sem manutenção.
-> - VPS: R$ 35/mês, com atualização e segurança por sua conta.
-> - WordPress ou outros serviços no servidor pedem a VPS.
+>
+> **Para seguir, diga em que o site será feito e quem cuida do servidor.**
+>
+> - Vercel: cerca de R$ 115/mês, sem manutenção.
+>
+> - VPS: R$ 35/mês, atualização e backup por sua conta.
+>
+> - WordPress ou automações juntas: VPS. Só o site em código: Vercel.
 >
 > <sub>desenvolvido por pedro@trafegocompedro.com.br</sub>
