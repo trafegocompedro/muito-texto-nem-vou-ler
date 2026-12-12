@@ -74,4 +74,4 @@ if __name__ == "__main__":
 >
 > - Prevenção: funções, `ruff check` e `pytest`.
 >
-> <sub>desenvolvido por pedro@trafegocompedro.com.br</sub>
+> desenvolvido por pedro@trafegocompedro.com.br

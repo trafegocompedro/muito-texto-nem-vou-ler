@@ -7,7 +7,7 @@
       "name": "muito-texto-nem-vou-ler",
       "source": "./",
       "description": "Fecha toda resposta longa com o bloco \"Nem li e nem lerei:\", em português, com /tldr para ajustar.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "category": "mod"
     }
   ]

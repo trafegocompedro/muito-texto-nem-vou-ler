@@ -1,6 +1,6 @@
 {
   "name": "muito-texto-nem-vou-ler",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Nem li e nem lerei: fecha toda resposta longa do Claude com um resumo curto, no padrão TL;DR das melhores newsletters.",
   "author": { "name": "Pedro Simões" },
   "license": "MIT",

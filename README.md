@@ -16,7 +16,7 @@ Se a resposta tem **mais de 3 parágrafos** ou **560 letras ou mais** (o tamanho
 >
 > - No máximo 3 linhas, de até 15 palavras cada
 >
-> <sub>desenvolvido por pedro@trafegocompedro.com.br</sub>
+> desenvolvido por pedro@trafegocompedro.com.br
 
 - **Resposta curta fica como está.** Sem resumo.
 
@@ -50,7 +50,7 @@ Se a resposta tem **mais de 3 parágrafos** ou **560 letras ou mais** (o tamanho
 >
 > - Carregamento caiu de 3,1 s para 1,8 s
 >
-> <sub>desenvolvido por pedro@trafegocompedro.com.br</sub>
+> desenvolvido por pedro@trafegocompedro.com.br
 
 A resposta inteira e mais dois exemplos estão na pasta [exemplos](exemplos/).
 
@@ -155,7 +155,7 @@ Escreva na caixa de mensagem, como uma mensagem comum.
 
 - **Na skill e nas preferências (caminhos B e C):** quem responde o `/tldr` é o Claude. O claude.ai não deixa a skill guardar nada de uma conversa para outra. Então a escolha vale até o fim da conversa e, na próxima, volta ao começo.
 
-- **A cor de fundo só aparece no mod.** No claude.ai, o resumo aparece como citação, com o rodapé em letra pequena.
+- **A cor de fundo só aparece no mod.** No claude.ai, o resumo aparece como citação, com o rodapé em texto comum.
 
 ## Modo homem das cavernas
 

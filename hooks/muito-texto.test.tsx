@@ -18,7 +18,7 @@ const BLOCO = [
   '> - 3 arquivos corrigidos de 12 revisados',
   '> - Nada pendente agora',
   '>',
-  '> <sub>desenvolvido por pedro@trafegocompedro.com.br</sub>',
+  '> desenvolvido por pedro@trafegocompedro.com.br',
 ].join('\n')
 
 function motor(on: On, guardado?: Record<string, unknown>) {
@@ -124,6 +124,14 @@ test('lê o bloco com linha vazia entre cada parte', async () => {
   expect(b?.acao).toEqual(['Escolha A ou B.'])
   expect(b?.bullets).toEqual(['A é mais rápida', 'B é mais barata'])
   expect(b?.corpo).toBe('Texto.')
+})
+
+test('rodapé em texto puro e com <sub> (até a 1.2.0) não vira bullet nem ação', async () => {
+  for (const rodape of ['desenvolvido por pedro@trafegocompedro.com.br', '<sub>desenvolvido por pedro@trafegocompedro.com.br</sub>']) {
+    const b = separar(`Texto.\n\n> 💡 **Nem li e nem lerei:**\n>\n> - Só um bullet\n>\n> ${rodape}`)
+    expect(b?.bullets).toEqual(['Só um bullet'])
+    expect(b?.acao).toEqual([])
+  }
 })
 
 test('cor: nome vira tinta translúcida; hex claro ganha texto escuro', async () => {

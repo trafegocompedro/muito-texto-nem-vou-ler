@@ -36,4 +36,4 @@ Minha leitura: se é só o site da agência, feito em código, vá de Vercel Pro
 >
 > - WordPress ou automações juntas: VPS. Só o site em código: Vercel.
 >
-> <sub>desenvolvido por pedro@trafegocompedro.com.br</sub>
+> desenvolvido por pedro@trafegocompedro.com.br

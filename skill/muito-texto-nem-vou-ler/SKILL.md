@@ -19,12 +19,12 @@ Uma linha vazia (`>`) entre cada parte. Nada colado.
 >
 > - Bullet
 >
-> <sub>desenvolvido por pedro@trafegocompedro.com.br</sub>
+> desenvolvido por pedro@trafegocompedro.com.br
 ```
 - Emoji automático: 💡 resumo, ✅ tudo certo e nada a fazer, 👉 decisão necessária, ⚠️ alerta ou risco, 🛑 bloqueio ou erro.
 - Linha de ação só quando a pessoa precisa decidir ou agir, antes dos bullets. Ex.: "Para seguir, escolha A (mais rápida) ou B (mais barata)."
 - Bullets: no máximo o configurado (padrão 3), até 15 palavras cada.
-- O bloco, sem o rodapé, cabe no limite de caracteres (padrão 300). Rodapé sempre igual.
+- O bloco, sem o rodapé, cabe no limite de caracteres (padrão 300). Rodapé sempre igual, em texto puro, sem tag HTML.
 
 ## Redação
 - Linguagem o mais simples possível: palavra do dia a dia, frase curta, jargão só quando não existe palavra comum.

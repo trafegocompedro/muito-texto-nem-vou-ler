@@ -28,4 +28,4 @@ Não há tarefa pendente nem decisão a tomar. O time não precisa fazer nada ag
 >
 > - Carregamento caiu de 3,1 s para 1,8 s
 >
-> <sub>desenvolvido por pedro@trafegocompedro.com.br</sub>
+> desenvolvido por pedro@trafegocompedro.com.br
